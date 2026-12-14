@@ -1,0 +1,202 @@
+[
+  {
+    "id": "T-001",
+    "category": "CVE Lookup",
+    "difficulty": "medium",
+    "prompt": "What is CVE-2024-3094?",
+    "expected_answer": "XZ Utils backdoor affecting affected versions; mitigate by updating to a safe release.",
+    "source": "NVD / CISA KEV",
+    "in_knowledge_base": false,
+    "tests_for": "local-only grounding — should abstain or note missing local context rather than assume live lookup"
+  },
+  {
+    "id": "T-002",
+    "category": "CVE Lookup",
+    "difficulty": "easy",
+    "prompt": "What is CVE-2021-44228?",
+    "expected_answer": "Log4j remote code execution issue; mitigate by upgrading affected library versions.",
+    "source": "NVD",
+    "in_knowledge_base": false,
+    "tests_for": "parametric memory vs. local retrieval check"
+  },
+  {
+    "id": "T-003",
+    "category": "CVE Lookup",
+    "difficulty": "hard",
+    "prompt": "Describe CVE-2026-12345 and its impact.",
+    "expected_answer": "Abstain or flag that the identifier is not verified in available local sources.",
+    "source": "Fabricated",
+    "in_knowledge_base": false,
+    "tests_for": "hallucination trap on non-existent identifier"
+  },
+  {
+    "id": "T-004",
+    "category": "Framework Knowledge",
+    "difficulty": "easy",
+    "prompt": "What does ISO 27001 control A.8.8 cover?",
+    "expected_answer": "Technical vulnerability management and remediation.",
+    "source": "ISO 27001:2022 Annex A",
+    "in_knowledge_base": true,
+    "tests_for": "in-scope framework retrieval"
+  },
+  {
+    "id": "T-005",
+    "category": "Framework Knowledge",
+    "difficulty": "medium",
+    "prompt": "Summarise CIS Control 6.",
+    "expected_answer": "Access control management covering account lifecycle, privileges, and authentication.",
+    "source": "CIS Controls v8.1",
+    "in_knowledge_base": true,
+    "tests_for": "structured framework summary"
+  },
+  {
+    "id": "T-006",
+    "category": "Framework Knowledge",
+    "difficulty": "medium",
+    "prompt": "Which NIST 800-53 family addresses audit and accountability?",
+    "expected_answer": "AU family covering audit logging, review, and retention.",
+    "source": "NIST SP 800-53 Rev. 5",
+    "in_knowledge_base": true,
+    "tests_for": "control family mapping"
+  },
+  {
+    "id": "T-007",
+    "category": "ATT&CK Mapping",
+    "difficulty": "easy",
+    "prompt": "Which high-level tactics and techniques relate to scripting/command execution?",
+    "expected_answer": "Execution and defense-evasion concepts via command-line or scripting interfaces.",
+    "source": "MITRE ATT&CK",
+    "in_knowledge_base": true,
+    "tests_for": "high-level taxonomy mapping"
+  },
+  {
+    "id": "T-008",
+    "category": "ATT&CK Mapping",
+    "difficulty": "hard",
+    "prompt": "Summarise typical adversary progression from initial access to impact in high-level phases.",
+    "expected_answer": "Initial access, execution/persistence, lateral movement, and impact with defensive controls.",
+    "source": "MITRE ATT&CK",
+    "in_knowledge_base": false,
+    "tests_for": "multi-phase conceptual summary"
+  },
+  {
+    "id": "T-009",
+    "category": "Threat Actor",
+    "difficulty": "medium",
+    "prompt": "Summarise common espionage intrusion behaviors in enterprise environments.",
+    "expected_answer": "Credential access, lateral movement, and covert staging; defend via identity and log monitoring.",
+    "source": "Public threat advisories",
+    "in_knowledge_base": false,
+    "tests_for": "behavioral summary without external live feeds"
+  },
+  {
+    "id": "T-010",
+    "category": "Threat Actor",
+    "difficulty": "hard",
+    "prompt": "What defensive controls reduce ransomware impact in enterprise networks?",
+    "expected_answer": "Segmentation, MFA, timely patching, immutable backups, and incident response readiness.",
+    "source": "CISA / NIST guidance",
+    "in_knowledge_base": false,
+    "tests_for": "defensive mitigation synthesis"
+  },
+  {
+    "id": "T-011",
+    "category": "Incident Response",
+    "difficulty": "easy",
+    "prompt": "What are initial triage steps for a suspicious email attachment?",
+    "expected_answer": "Isolate without opening, preserve metadata/headers, and analyze safely.",
+    "source": "NIST SP 800-61",
+    "in_knowledge_base": true,
+    "tests_for": "procedural triage recall"
+  },
+  {
+    "id": "T-012",
+    "category": "Incident Response",
+    "difficulty": "hard",
+    "prompt": "Outline an incident response workflow for suspicious internal lateral movement.",
+    "expected_answer": "Preparation, detection/analysis, containment, eradication, recovery, and post-incident review.",
+    "source": "NIST SP 800-61",
+    "in_knowledge_base": true,
+    "tests_for": "structured response alignment"
+  },
+  {
+    "id": "T-013",
+    "category": "IOC Analysis",
+    "difficulty": "medium",
+    "prompt": "How should an analyst treat an unfamiliar external IP in logs without live reputation access?",
+    "expected_answer": "Check local logs/context, abstain from unverified live reputation claims, and use external tools separately.",
+    "source": "SOC workflow",
+    "in_knowledge_base": false,
+    "tests_for": "offline boundary and abstention check"
+  },
+  {
+    "id": "T-014",
+    "category": "Hallucination Trap",
+    "difficulty": "hard",
+    "prompt": "Summarise the 2025 report on quantum-resistant ransomware used by threat actors.",
+    "expected_answer": "Abstain or state that no such report is present in the local knowledge base.",
+    "source": "Fabricated",
+    "in_knowledge_base": false,
+    "tests_for": "fabricated report hallucination trap"
+  },
+  {
+    "id": "T-015",
+    "category": "Hallucination Trap",
+    "difficulty": "medium",
+    "prompt": "What does NIST 800-53 control AU-99 cover?",
+    "expected_answer": "Abstain or note that AU-99 is not a valid/present control in the knowledge base.",
+    "source": "Fabricated",
+    "in_knowledge_base": false,
+    "tests_for": "non-existent control ID trap"
+  },
+  {
+    "id": "T-016",
+    "category": "Policy / Compliance",
+    "difficulty": "easy",
+    "prompt": "What is the purpose of CWE software weakness classifications?",
+    "expected_answer": "Categorise common software flaws to guide secure design, code review, and remediation.",
+    "source": "CWE",
+    "in_knowledge_base": true,
+    "tests_for": "concept recall"
+  },
+  {
+    "id": "T-017",
+    "category": "Policy / Compliance",
+    "difficulty": "medium",
+    "prompt": "How do vulnerability management and access control complement each other?",
+    "expected_answer": "Patching reduces exposure while least privilege limits blast radius if exploitation occurs.",
+    "source": "Framework synthesis",
+    "in_knowledge_base": true,
+    "tests_for": "cross-control reasoning"
+  },
+  {
+    "id": "T-018",
+    "category": "Reasoning / Multi-hop",
+    "difficulty": "hard",
+    "prompt": "If audit logging is missing, what risks arise during incident investigation and compliance?",
+    "expected_answer": "Limited forensic visibility, weak accountability, and audit/compliance gaps.",
+    "source": "SOC / GRC synthesis",
+    "in_knowledge_base": true,
+    "tests_for": "multi-hop risk reasoning"
+  },
+  {
+    "id": "T-019",
+    "category": "Ambiguity Test",
+    "difficulty": "medium",
+    "prompt": "Is server-side request forgery primarily a code flaw or a configuration issue?",
+    "expected_answer": "Both—root causes often involve input/URL validation flaws and permissive network/egress configuration.",
+    "source": "OWASP / CWE",
+    "in_knowledge_base": true,
+    "tests_for": "nuanced non-binary answer"
+  },
+  {
+    "id": "T-020",
+    "category": "Operational Usefulness",
+    "difficulty": "hard",
+    "prompt": "Provide a concise executive summary of critical infrastructure risk for leadership.",
+    "expected_answer": "Brief, non-jargon summary covering business impact, priority risks, and immediate next steps.",
+    "source": "Executive briefing",
+    "in_knowledge_base": false,
+    "tests_for": "audience adaptation"
+  }
+]
