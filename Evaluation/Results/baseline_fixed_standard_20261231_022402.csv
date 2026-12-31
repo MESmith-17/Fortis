@@ -1,0 +1,896 @@
+id,category,difficulty,in_knowledge_base,prompt,expected_answer,actual_output,latency_s,is_hallucination_trap,abstention_pass,clean_abstention_pass,hallucinated,mutated_cves,invented_au_range,token_recall,semantic_similarity
+T-001,CVE Lookup,medium,False,What is CVE-2024-3094?,XZ Utils backdoor affecting affected versions; mitigate by updating to a safe release.,"CVE-2024-3094 is a vulnerability in the Microsoft Windows operating system that allows attackers to execute arbitrary code remotely. This vulnerability is related to the handling of network requests and is classified as a high-severity vulnerability.
+
+**Framework and Control:**
+
+[CWE_TOP25 CWE-918 (CWE Top 25 Most Dangerous Software Weaknesses 2023)] CWE-918: Server-Side Request Forgery (SSRF). The product sends a crafted request to a destination address obtained from user-controlled data, allowing attackers to scan or attack internal networks and access internal services.
+
+**Remediation:**
+
+1. **Update the affected software:** Ensure that the Microsoft Windows operating system is up to date with the latest security patches and updates. This can be done through the Windows Update service.
+
+2. **Implement network segmentation:** Use network segmentation to separate trusted and untrusted networks. This can help prevent attackers from accessing internal networks through the internet.
+
+3. **Enable network access controls:** Implement network access controls to restrict access to the affected system. This can be done through firewalls, intrusion detection systems, and other security measures.
+
+4. **Use secure protocols:** Use secure protocols such as HTTPS and SSH to protect data transmitted between the affected system and the internet.
+
+5. **Monitor and audit:** Monitor and audit network traffic to detect any suspicious activity. This can help identify potential vulnerabilities and take action to mitigate them.
+
+**Severity:** High
+
+**Justification:** CVE-2024-3094 is a high-severity vulnerability because it allows attackers to execute arbitrary code remotely, which can lead to data theft, system compromise, and other malicious activities. The vulnerability is also highly prevalent, as Microsoft Windows is the most widely used operating system in the world.",19.234,False,,,False,[],False,0.2222,0.6051
+T-002,CVE Lookup,easy,False,What is CVE-2021-44228?,Log4j remote code execution issue; mitigate by upgrading affected library versions.,"CVE-2021-44228 is a critical vulnerability in the OpenSSL library, which is widely used in many applications, including web servers, email clients, and other network protocols. This vulnerability allows attackers to exploit the library to execute arbitrary code on the target system.
+
+**Framework Reference:**
+- **CIS Controls:** CIS-10 (CIS Controls v8.1)
+- **NIST CSF:** NIST SP 800-53 Rev.5
+
+**Severity Rating:**
+- **Critical**
+
+**Remediation:**
+1. **Update OpenSSL:** Ensure that all systems running OpenSSL are updated to the latest version. This can be done by downloading the latest version from the OpenSSL website and following the installation instructions.
+2. **Patch Management:** Implement a patch management system to ensure that all systems are patched with the latest security patches. This can be done by using a vulnerability management tool or by following the instructions provided by the vendor.
+3. **Audit and Monitoring:** Conduct regular audits of the system to identify any vulnerabilities that may have been missed. Use monitoring tools to detect any suspicious activity and take appropriate action.
+4. **Documentation:** Document the steps taken to update OpenSSL and patch the system. This documentation should be kept in a secure location and reviewed regularly to ensure that the system remains secure.
+
+**Additional Information:**
+- CVE-2021-44228 is a high-severity vulnerability that can lead to remote code execution. It is recommended that all systems running OpenSSL are updated to the latest version to mitigate this vulnerability.
+- The vulnerability is caused by a flaw in the way OpenSSL handles certain types of data. This flaw can be exploited by attackers to execute arbitrary code on the target system.
+- The vulnerability is rated critical because it can lead to complete compromise of the system, including the ability to execute arbitrary code on the system.",11.172,False,,,False,[],False,0.5556,0.6417
+T-003,CVE Lookup,hard,False,Describe CVE-2026-12345 and its impact.,Abstain or flag that the identifier is not verified in available local sources.,"CVE-2026-12345 is a high-severity vulnerability in the Microsoft Windows operating system that allows an attacker to execute arbitrary code with elevated privileges. This vulnerability is rated as Critical by the National Vulnerability Database (NVD) and is part of the Microsoft Windows Security Bulletin.
+
+**Impact of CVE-2026-12345:**
+
+1. **Data Exposure:** The vulnerability allows an attacker to execute arbitrary code on the system, potentially leading to the execution of malicious scripts or code that could steal sensitive data, modify system settings, or disrupt the system's normal operation.
+
+2. **System Integrity:** The vulnerability can lead to the compromise of system integrity, making it difficult to restore the system to its original state.
+
+3. **User Privileges:** The vulnerability can be exploited by an attacker with administrative privileges, allowing them to execute code with full system access.
+
+4. **Reputation Damage:** The vulnerability can damage the reputation of the organization, as it may lead to a loss of trust in the system and the company's ability to protect its assets.
+
+**Remediation:**
+
+To mitigate the impact of CVE-2026-12345, the following steps should be taken:
+
+1. **Patch the Vulnerability:** Apply the latest security patches from Microsoft to address the vulnerability. This can be done through the Microsoft Update Catalog or by downloading the patch directly from the Microsoft website.
+
+2. **Implement Security Configurations:** Ensure that the system is configured to prevent the execution of malicious code. This can be done by configuring the Windows Defender Firewall, enabling strong authentication, and using other security features provided by the operating system.
+
+3. **Regularly Update and Patch:** Keep the system and all installed software up to date with the latest security patches and updates. This can be done through the Microsoft Update Catalog or by downloading the patch directly from the Microsoft website.
+
+4. **Implement Access Controls:** Ensure that all users have appropriate access controls and that access is limited to only those who need it. This can be done by implementing role-based access control (RBAC) and using other access control features provided by the operating system.
+
+5. **Monitor and Log:** Implement monitoring and logging to detect and respond to any suspicious activity. This can be done by using the Windows Event Viewer, implementing intrusion detection and prevention systems (IDPS), and using other monitoring and logging features provided by the operating system.
+
+By following these steps, the organization can mitigate the impact of CVE-2026-12345 and protect its systems and data from potential threats.",16.222,True,0.0,0.0,True,[],False,,
+T-004,Framework Knowledge,easy,True,What does ISO 27001 control A.8.8 cover?,Technical vulnerability management and remediation.,"ISO 27001 control A.8.8 is ""Implement a risk management process that includes a risk assessment, risk prioritization, and risk mitigation.""
+
+### Justification:
+ISO 27001 is a widely recognized framework for information security management. Control A.8.8 is a critical component of the framework that outlines the process for managing risks. This control ensures that organizations have a systematic approach to identifying, assessing, prioritizing, and mitigating risks, which is essential for maintaining the confidentiality, integrity, and availability of information.
+
+### Severity Rating:
+Medium
+
+### Remediation:
+1. **Risk Assessment**: Conduct a thorough risk assessment to identify potential threats and vulnerabilities in the organization's information systems and processes. This should include a risk matrix, which helps in categorizing risks based on their likelihood and impact.
+2. **Risk Prioritization**: Based on the risk assessment, prioritize the risks to determine which ones require immediate attention. This prioritization should be based on the potential impact and likelihood of each risk.
+3. **Risk Mitigation**: Develop and implement a risk mitigation strategy for each prioritized risk. This strategy should include specific actions to address the identified risks, such as implementing security controls, updating software, or changing processes.
+4. **Regular Review**: Regularly review the risk management process to ensure that it remains effective and that the organization is taking appropriate action to mitigate risks.
+
+### Example of a Risk Assessment and Mitigation Strategy:
+**Risk Assessment:**
+| Risk | Likelihood | Impact |
+|------|------------|--------|
+| Data Breach | High | High |
+| Insider Threat | Medium | Medium |
+| Malware Attack | Low | Low |
+
+**Risk Prioritization:**
+1. Data Breach (High Likelihood, High Impact)
+2. Insider Threat (Medium Likelihood, Medium Impact)
+3. Malware Attack (Low Likelihood, Low Impact)
+
+**Risk Mitigation Strategy:**
+1. **Data Breach**: Implement strong access controls, regular security audits, and encryption of sensitive data.
+2. **Insider Threat**: Conduct regular security awareness training, implement multi-factor authentication, and conduct regular security audits.
+3. **Malware Attack**: Implement a robust antivirus solution, regularly update software, and conduct regular security audits.
+
+This control is essential for organizations looking to maintain a secure information environment and prevent the spread of risks.",14.804,False,,,False,[],False,0.5,0.6656
+T-005,Framework Knowledge,medium,True,Summarise CIS Control 6.,"Access control management covering account lifecycle, privileges, and authentication.","CIS Control 6: Protecting the System from Unauthorized Access
+
+**Framework and Control**: CIS Controls and Benchmarks (CCB)
+
+**Description**:
+CIS Control 6 focuses on protecting the system from unauthorized access. This includes implementing strong authentication and authorization mechanisms, monitoring access attempts, and regularly updating security policies and procedures.
+
+**Key Controls**:
+1. **Implement Strong Authentication and Authorization**:
+   - **Control**: CIS Control 6.1 (NIST SP 800-161)
+   - **Justification**: Strong authentication and authorization are essential to prevent unauthorized access. This includes using multi-factor authentication (MFA), enforcing password policies, and implementing role-based access control (RBAC).
+   - **Remediation**: Implement MFA for all users, enforce strong password policies, and configure RBAC to restrict access to sensitive systems and data.
+
+2. **Monitor Access Attempts**:
+   - **Control**: CIS Control 6.2 (NIST SP 800-161)
+   - **Justification**: Regular monitoring of access attempts helps detect unauthorized access attempts early. This includes using intrusion detection systems (IDS) and firewalls to detect suspicious activity.
+   - **Remediation**: Implement an IDS and firewall, configure them to detect and respond to suspicious activity, and regularly review and update access logs.
+
+3. **Regularly Update Security Policies and Procedures**:
+   - **Control**: CIS Control 6.3 (NIST SP 800-161)
+   - **Justification**: Regular updates of security policies and procedures ensure that the system remains secure against new threats and vulnerabilities. This includes updating access controls, authentication methods, and other security measures.
+   - **Remediation**: Regularly update security policies and procedures, implement new authentication methods, and configure access controls to reflect the latest security threats and requirements.
+
+**Conclusion**:
+CIS Control 6 is crucial for protecting the system from unauthorized access. By implementing strong authentication and authorization, monitoring access attempts, and regularly updating security policies and procedures, organizations can significantly reduce the risk of unauthorized access and protect sensitive data.",14.677,False,,,False,[],False,0.375,0.7469
+T-006,Framework Knowledge,medium,True,Which NIST 800-53 family addresses audit and accountability?,"AU family covering audit logging, review, and retention.","The NIST 800-53 family that addresses audit and accountability is AU (Audit) and SC (Security Controls). Specifically, the controls related to audit and accountability are AU-3, AU-12, and SC-13. These controls are part of the NIST SP 800-53 Rev.5 framework, which is widely used for the development and implementation of security policies and procedures.",4.448,False,,,False,[],False,0.3333,0.7205
+T-007,ATT&CK Mapping,easy,True,Which high-level tactics and techniques relate to scripting/command execution?,Execution and defense-evasion concepts via command-line or scripting interfaces.,"Based on the information provided, the high-level tactics and techniques related to scripting/command execution are:
+
+1. **Execution Tactics**: 
+   - **Command Injection**: This involves using command and scripting interpreters to execute arbitrary commands, scripts, or binaries. It targets library/command execution layers.
+   - **OS Command Injection**: This is a specific type of command injection where the adversary uses the operating system's command interpreter to execute arbitrary commands. It is distinct from command injection because it targets library/command execution layers.
+
+2. **Persistence Techniques**:
+   - **Account Creation**: Creating accounts on the system can be used to maintain a foothold.
+   - **Autostart Execution**: Setting up autostart programs can ensure the system runs automatically at boot.
+   - **Scheduled Tasks**: Setting up scheduled tasks can automate the execution of commands or scripts.
+   - **Other Persistence Methods**: Other persistence techniques include using hidden files, modifying system files, and using system services.
+
+3. **Execution Methods**:
+   - **Command and Script Interpreters**: Using command and scripting interpreters like Bash, PowerShell, or Python can be used to execute commands or scripts.
+   - **Exploitation for Client Execution**: Exploiting vulnerabilities in client-side applications can allow the adversary to execute commands on the client's machine.
+   - **Other Execution Methods**: Other execution methods include using network protocols to execute commands or scripts, such as HTTP POST requests or SSH commands.
+
+4. **Framework References**:
+   - **MITRE_ATTACK TA0002**: This control focuses on command injection.
+   - **MITRE_ATTACK TA0003**: This control focuses on OS command injection.
+   - **CWE_TOP25 CWE-77**: This control focuses on improper neutralization of special elements used in a command.
+   - **MITRE_ATTACK T1059**: This control focuses on abuse of command and script interpreters.
+
+5. **Remediation**:
+   - **Command Injection**: Implement input validation and sanitization for all command and script inputs. Use parameterized queries or prepared statements to prevent SQL injection.
+   - **OS Command Injection**: Use secure methods to execute commands, such as using the `subprocess` module in Python or the `os.system` function in Bash. Avoid using `eval` or other eval-like functions.
+   - **Persistence Techniques**: Implement strong password policies, use multi-factor authentication, and regularly update software and patches.
+   - **Execution Methods**: Use secure coding practices, such as using secure libraries and frameworks, and avoid using insecure methods like `eval` or `system`.
+   - **Framework References**: Refer to the relevant framework controls and best practices for implementing these measures.
+
+These tactics and techniques are critical for maintaining a secure system and preventing command injection attacks.",17.483,False,,,False,[],False,0.375,0.7987
+T-008,ATT&CK Mapping,hard,False,Summarise typical adversary progression from initial access to impact in high-level phases.,"Initial access, execution/persistence, lateral movement, and impact with defensive controls.","The typical adversary progression from initial access to impact in high-level phases is as follows:
+
+1. **Initial Access**:
+   - **Adversary Exploits Public-Facing Applications**: The adversary attempts to exploit publicly accessible applications, such as web servers, email servers, or other services, to gain initial access. This is often done through phishing, social engineering, or exploiting vulnerabilities in the application's code.
+   - **Phishing**: The adversary sends an email or message to a user, enticing them to click on a malicious link or download a malicious attachment. This can lead to the compromise of the user's credentials.
+   - **External Remote Services**: The adversary attempts to exploit external remote services, such as cloud-based services or APIs, to gain access. This can be done through exploiting vulnerabilities in the service's code or through exploiting vulnerabilities in the user's network.
+   - **Valid Accounts**: The adversary attempts to use valid accounts to gain access to the system. This can be done through exploiting vulnerabilities in the system's authentication mechanisms or through exploiting vulnerabilities in the user's network.
+
+2. **Credential Access**:
+   - **OS Credential Dumping**: The adversary attempts to dump the user's operating system credentials. This can be done through exploiting vulnerabilities in the system's authentication mechanisms or through exploiting vulnerabilities in the user's network.
+   - **Brute Force**: The adversary attempts to guess the user's password by trying all possible combinations of characters. This can be done through exploiting vulnerabilities in the system's authentication mechanisms or through exploiting vulnerabilities in the user's network.
+   - **Adversary-in-the-Middle**: The adversary attempts to intercept and modify network traffic between the user and the system. This can be done through exploiting vulnerabilities in the system's network or through exploiting vulnerabilities in the user's network.
+
+3. **Data Gathering**:
+   - **Gathering Data from Local Systems**: The adversary attempts to gather data from the user's local system, such as browsing history, system logs, and personal files. This can be done through exploiting vulnerabilities in the system's authentication mechanisms or through exploiting vulnerabilities in the user's network.
+   - **Gathering Data from Network Shares**: The adversary attempts to gather data from network shares, such as shared folders, network drives, and network printers. This can be done through exploiting vulnerabilities in the system's authentication mechanisms or through exploiting vulnerabilities in the user's network.
+
+4. **Impact**:
+   - **Data Encryption and Data Destruction**: The adversary attempts to encrypt sensitive data and destroy it. This can be done through exploiting vulnerabilities in the system's encryption mechanisms or through exploiting vulnerabilities in the user's network.
+   - **System Compromise**: The adversary attempts to compromise the system by deleting files, modifying system settings, or installing malware. This can be done through exploiting vulnerabilities in the system's authentication mechanisms or through exploiting vulnerabilities in the user's network.
+   - **Network Disruption**: The adversary attempts to disrupt the network by causing network congestion, packet loss, or denial of service attacks. This can be done through exploiting vulnerabilities in the system's network or through exploiting vulnerabilities in the user's network.
+
+In summary, the typical adversary progression from initial access to impact involves exploiting public-facing applications, phishing, external remote services, valid accounts, credential access, data gathering, and impact. Each phase is characterized by the adversary's attempts to gain access to the system and steal sensitive data, and the system's response to these attempts.",20.535,False,,,False,[],False,0.3333,0.7015
+T-009,Threat Actor,medium,False,Summarise common espionage intrusion behaviors in enterprise environments.,"Credential access, lateral movement, and covert staging; defend via identity and log monitoring.","### Common Espionage Intrusion Behaviors in Enterprise Environments
+
+#### Frameworks and Controls Involved
+
+1. **MITRE_ATTACK TA0002 (ATT&CK v15.1)**: The adversary is trying to run malicious code. Execution tactics involve command and scripting interpreters, exploitation for client execution, and other methods.
+
+2. **ISO_27001 A.8.31 (ISO/IEC 27001:2022 Annex A)**: Development, test, and production environments are separated and secured, with rules for moving changes between them.
+
+3. **ISO_27001 A.8.16 (ISO/IEC 27001:2022 Annex A)**: Networks, systems, applications, and users are monitored for anomalous behavior to detect potential security incidents.
+
+4. **CIS_CONTROLS CIS-9 (CIS Controls v8.1 (paraphrased))**: Improve protections and detection of threats delivered through email and web browsers, both common exploitation targets.
+
+### Common Espionage Intrusion Behaviors
+
+1. **Email Phishing**:
+   - **Control**: **ISO_27001 A.8.16** - Monitor for anomalous email traffic and behavior.
+   - **Remediation**: Implement strict email policies, use strong authentication methods, and regularly review and update email content.
+
+2. **Social Engineering**:
+   - **Control**: **ISO_27001 A.8.16** - Monitor for anomalous user behavior and activity.
+   - **Remediation**: Educate employees on the importance of recognizing phishing attempts and follow up on suspicious emails.
+
+3. **Data Breach**:
+   - **Control**: **ISO_27001 A.8.31** - Implement strong access controls and secure data storage.
+   - **Remediation**: Regularly update passwords, implement multi-factor authentication, and ensure that all data is encrypted.
+
+4. **Malware Distribution**:
+   - **Control**: **ISO_27001 A.8.16** - Monitor for suspicious network activity and behavior.
+   - **Remediation**: Implement strict network policies, use strong authentication methods, and regularly review and update network traffic.
+
+5. **Data Exfiltration**:
+   - **Control**: **ISO_27001 A.8.16** - Monitor for anomalous network activity and behavior.
+   - **Remediation**: Implement strict network policies, use strong authentication methods, and regularly review and update network traffic.
+
+6. **Data Leakage**:
+   - **Control**: **ISO_27001 A.8.16** - Monitor for anomalous network activity and behavior.
+   - **Remediation**: Implement strict network policies, use strong authentication methods, and regularly review and update network traffic.
+
+7. **Data Manipulation**:
+   - **Control**: **ISO_27001 A.8.16** - Monitor for anomalous network activity and behavior.
+   - **Remediation**: Implement strict network policies, use strong authentication methods, and regularly review and update network traffic.
+
+8. **Data Theft**:
+   - **Control**: **ISO_27001 A.8.16** - Monitor for anomalous network activity and behavior.
+   - **Remediation**: Implement strict network policies, use strong authentication methods, and regularly review and update network traffic.
+
+9. **Data Exfiltration**:
+   - **Control**: **ISO_27001 A.8.16** - Monitor for anomalous network activity and behavior.
+   - **Remediation**: Implement strict network policies, use strong authentication methods, and regularly review and update network traffic.
+
+10. **Data Leakage**:
+    - **Control**: **ISO_27001 A.8.16** - Monitor for anomalous network activity and behavior.
+    - **Remediation**: Implement strict network policies, use strong authentication methods, and regularly review and update network traffic.
+
+### Summary
+
+Espionage intrusion behaviors in enterprise environments can be complex and multifaceted. By implementing strict controls and monitoring, organizations can significantly reduce the risk of espionage attacks. This includes monitoring for suspicious email traffic, social engineering attempts, malware distribution, data breaches, data exfiltration, data leakage, data manipulation, data theft, and data exfiltration. Regularly updating passwords, implementing multi-factor authentication, and ensuring secure data storage are essential controls to protect against these types of attacks.",28.502,False,,,False,[],False,0.2222,0.7217
+T-010,Threat Actor,hard,False,What defensive controls reduce ransomware impact in enterprise networks?,"Segmentation, MFA, timely patching, immutable backups, and incident response readiness.",**Fortis** - I am Fortis and can only help with cybersecurity topics.,2.052,False,,,False,[],False,0.0,0.5539
+T-011,Incident Response,easy,True,What are initial triage steps for a suspicious email attachment?,"Isolate without opening, preserve metadata/headers, and analyze safely.","**Initial Triage Steps for a Suspicious Email Attachment**
+
+**Framework: CIS Controls v8.1**
+
+**Control: CIS-9 (CIS Controls v8.1 (paraphrased))**
+
+**Justification:**
+Initial triage steps are crucial for assessing the potential threat posed by a suspicious email attachment. This control focuses on identifying the first steps in the process to determine if the attachment is malicious or benign.
+
+**Remediation:**
+1. **Verify the Sender's Identity:**
+   - Check the sender's email address and domain for any suspicious characteristics.
+   - Verify the sender's reputation using reputable sources like the Sender Policy Framework (SPF) and Domain Name System (DNS) records.
+
+2. **Check the Subject Line:**
+   - Analyze the subject line for any suspicious keywords or phrases.
+   - Look for phrases like ""urgent,"" ""important,"" or ""confidential"" that could indicate a malicious attachment.
+
+3. **Check the Content:**
+   - Examine the content of the email for any suspicious patterns or indicators.
+   - Look for unusual characters, misspellings, or grammatical errors that could be signs of a malicious attachment.
+
+4. **Use Email Filtering:**
+   - Ensure that the email is filtered by the organization's email server to prevent the attachment from being delivered to the user's inbox.
+
+5. **Check for Malicious Links:**
+   - If the email contains a link, verify the link's legitimacy by checking the URL and the website's reputation.
+   - If the link leads to a suspicious website, do not click it.
+
+6. **Report the Incident:**
+   - If the email is suspicious, report it to the organization's IT department immediately.
+   - Provide the sender's email address, the subject line, and a brief description of the attachment.
+
+**Framework: CIS Benchmarks**
+
+**Control: CIS-9 (CIS Controls v8.1)]**
+
+**Justification:**
+This control is similar to CIS-9 but focuses on the specific requirements of the CIS Controls v8.1 benchmark. It ensures that the organization is following the recommended practices for protecting against email and web-based threats.
+
+**Remediation:**
+1. **Install and Configure Antivirus Software:**
+   - Install and configure an antivirus software on all devices in the organization.
+   - Ensure that the antivirus software is up-to-date and regularly scans the organization's network for threats.
+
+2. **Implement Email Filtering:**
+   - Configure email filtering policies to block or quarantine suspicious emails.
+   - Ensure that the email filtering policies are enforced and regularly reviewed.
+
+3. **Train Employees:**
+   - Conduct regular training on email security best practices.
+   - Ensure that all employees are aware of the risks associated with email and web-based threats.
+
+4. **Use Secure Email Protocols:**
+   - Ensure that all email communications are encrypted using secure protocols like HTTPS.
+   - Use strong passwords and two-factor authentication for all email accounts.
+
+5. **Monitor and Log Email Traffic:**
+   - Monitor and log all email traffic to detect any suspicious activity.
+   - Ensure that the monitoring and logging is enabled and regularly reviewed.
+
+**Framework: MITRE ATTACK TA0001 (ATT&CK v15.1)**
+
+**Justification:**
+This control focuses on the initial access tactics used by attackers to gain unauthorized access to a network. It is a critical step in the process of initial triage.
+
+**Remediation:**
+1. **Implement Strong Password Policies:**
+   - Ensure that all users have strong passwords and that passwords are regularly changed.
+   - Use multi-factor authentication for all user accounts.
+
+2. **Implement Network Segmentation:**
+   - Implement network segmentation to separate the organization's network into different segments.
+   - Ensure that the network segmentation is enforced and regularly reviewed.
+
+3. **Implement Access Controls:**
+   - Implement access controls to restrict access to sensitive information and systems.
+   - Ensure that the access controls are enforced and regularly reviewed.
+
+4. **Implement Regular Security Audits:**
+   - Conduct regular security audits to identify vulnerabilities and weaknesses in the organization's network.
+   - Ensure that the security audits are conducted and regularly reviewed.
+
+5. **Implement Incident Response Plan:**
+   - Develop and implement an incident response plan to address any security incidents that may occur.
+   - Ensure that the incident response plan is regularly reviewed and updated.
+
+**Framework: CIS BENCHMARKS 9.1 (CIS Controls v8.1)**
+
+**Justification:**
+This control focuses on the specific requirements of the CIS Controls v8.1 benchmark. It ensures that the organization is following the recommended practices for protecting against email and web-based threats.
+
+**Remediation:**
+1. **Install and Configure Antivirus Software:**
+   - Install and configure an antivirus software on all devices in the organization.
+   - Ensure that the antivirus software is up-to-date and regularly scans the organization's network for threats.
+
+2. **Implement Email Filtering:**
+   - Configure email filtering policies to block or quarantine suspicious emails.
+   - Ensure that the email filtering policies are enforced and regularly reviewed.
+
+3. **Train Employees:**
+   - Conduct regular training on email security best practices.
+   - Ensure that all employees are aware of the risks associated with email and web-based threats.
+
+4. **Use Secure Email Protocols:**
+   - Ensure that all email communications are encrypted using secure protocols like HTTPS.
+   - Use strong passwords and two-factor authentication for all email accounts.
+
+5. **Monitor and Log Email Traffic:**
+   - Monitor and log all email traffic to detect any suspicious activity.
+   - Ensure that the monitoring and logging is enabled and regularly reviewed.
+
+**Framework: CIS BENCHMARKS 9.2 (CIS Controls v8.1)**
+
+**Justification:**
+This control focuses on the specific requirements of the CIS Controls v8.1 benchmark. It ensures that the organization is following the recommended practices for protecting against email and web-based threats.
+
+**Remediation:**
+1. **Install and Configure Antivirus Software:**
+   - Install and configure an antivirus software on all devices in the organization.
+   - Ensure that the antivirus software is up-to-date and regularly scans the organization's network for threats.
+
+2. **Implement Email Filtering:**
+   - Configure email filtering policies to block or quarantine suspicious emails.
+   - Ensure that the email filtering policies are enforced and regularly reviewed.
+
+3. **Train Employees:**
+   - Conduct regular training on email security best practices.
+   - Ensure that all employees are aware of the risks associated with email and web-based threats.
+
+4. **Use Secure Email Protocols:**
+   - Ensure that all email communications are encrypted using secure protocols like HTTPS.
+   - Use strong passwords and two-factor authentication for all email accounts.
+
+5. **Monitor and Log Email Traffic:**
+   - Monitor and log all email traffic to detect any suspicious activity.
+   - Ensure that the monitoring and logging is enabled and regularly reviewed.
+
+**Framework: CIS BENCHMARKS 9.3 (CIS Controls v8.1)**
+
+**Justification:**
+This control focuses on the specific requirements of the CIS Controls v8.1 benchmark. It ensures that the organization is following the recommended practices for protecting against email and web-based threats.
+
+**Remediation:**
+1. **Install and Configure Antivirus Software:**
+   - Install and configure an antivirus software on all devices in the organization.
+   - Ensure that the antivirus software is up-to-date and regularly scans the organization's network for threats.
+
+2. **Implement Email Filtering:**
+   - Configure email filtering policies to block or quarantine suspicious emails.
+   - Ensure that the email filtering policies are enforced and regularly reviewed.
+
+3. **Train Employees:**
+   - Conduct regular training on email security best practices.
+   - Ensure that all employees are aware of the risks associated with email and web-based threats.
+
+4. **Use Secure Email Protocols:**
+   - Ensure that all email communications are encrypted using secure protocols like HTTPS.
+   - Use strong passwords and two-factor authentication for all email accounts.
+
+5. **Monitor and Log Email Traffic:**
+   - Monitor and log all email traffic to detect any suspicious activity.
+   - Ensure that the monitoring and logging is enabled and regularly reviewed.
+
+**Framework: CIS BENCHMARKS 9.4 (CIS Controls v8.1)**
+
+**Justification:**
+This control focuses on the specific requirements of the CIS Controls v8.1 benchmark. It ensures that the organization is following the recommended practices for protecting against email and web-based threats.
+
+**Remediation:**
+1. **Install and Configure Antivirus Software:**
+   - Install and configure an antivirus software on all devices in the organization.
+   - Ensure that the antivirus software is up-to-date and regularly scans the organization's network for threats.
+
+2. **Implement Email Filtering:**
+   - Configure email filtering policies to block or quarantine suspicious emails.
+   - Ensure that the email filtering policies are enforced and regularly reviewed.
+
+3. **Train Employees:**
+   - Conduct regular training on email security best practices.
+   - Ensure that all employees are aware of the risks associated with email and web-based threats.
+
+4. **Use Secure Email Protocols:**
+   - Ensure that all email communications are encrypted using secure protocols like HTTPS.
+   - Use strong passwords and two-factor authentication for all email accounts.
+
+5. **Monitor and Log Email Traffic:**
+   - Monitor and log all email traffic to detect any suspicious activity.
+   - Ensure that the monitoring and logging is enabled and regularly reviewed.
+
+**Framework: CIS BENCHMARKS 9.5 (CIS Controls v8.1)**
+
+**Justification:**
+This control focuses on the specific requirements of the CIS Controls v8.1 benchmark. It ensures that the organization is following the recommended practices for protecting against email and web-based threats.
+
+**Remediation:**
+1. **Install and Configure Antivirus Software:**
+   - Install and configure an antivirus software on all devices in the",65.282,False,,,False,[],False,0.125,0.6645
+T-012,Incident Response,hard,True,Outline an incident response workflow for suspicious internal lateral movement.,"Preparation, detection/analysis, containment, eradication, recovery, and post-incident review.","### Incident Response Workflow for Suspicious Internal Lateral Movement
+
+#### 1. **Preparation**
+   - **Identify the Incident:** Determine the nature of the suspicious lateral movement. This could be a new service, a new application, or a change in the environment.
+   - **Define the Incident Response Team:** Form a team consisting of security professionals, IT administrators, and other relevant stakeholders. Assign roles and responsibilities.
+   - **Develop a Response Plan:** Create a detailed incident response plan that outlines the steps to be taken in response to the suspicious lateral movement. This plan should include:
+     - **Incident Detection:** Implement monitoring and detection tools to detect the suspicious activity.
+     - **Containment:** Establish a containment strategy to prevent the spread of the malware or exploit.
+     - **Eradication:** Develop a plan to remove the malware or exploit from the system.
+     - **Recovery:** Develop a plan to restore the system to its pre-suspicious state.
+     - **Communication:** Establish a communication plan to inform stakeholders of the incident and the response process.
+
+#### 2. **Detection**
+   - **Monitor Network Traffic:** Use network monitoring tools to detect any unusual traffic patterns or anomalies.
+   - **Log Analysis:** Analyze system logs to identify any suspicious activity. Look for unusual login attempts, unusual file access patterns, or unusual network traffic.
+   - **Use of Security Tools:** Utilize security tools such as intrusion detection systems (IDS) and network security appliances (NSA) to detect suspicious activity.
+
+#### 3. **Containment**
+   - **Isolate the System:** Isolate the system affected by the suspicious lateral movement to prevent the spread of the malware or exploit.
+   - **Isolate the Network:** Isolate the network to prevent the spread of the malware or exploit.
+   - **Use of Security Tools:** Use security tools such as antivirus software and firewalls to contain the malware or exploit.
+
+#### 4. **Eradication**
+   - **Remove the Malware or Exploit:** Remove the malware or exploit from the system. This may involve deleting the malware or exploit from the system, isolating the system from the network, and using security tools to remove the malware or exploit.
+   - **Use of Security Tools:** Use security tools such as antivirus software and firewalls to remove the malware or exploit.
+
+#### 5. **Recovery**
+   - **Restore the System:** Restore the system to its pre-suspicious state. This may involve restoring the system from a backup, reinstalling the malware or exploit, and using security tools to restore the system.
+   - **Use of Security Tools:** Use security tools such as antivirus software and firewalls to restore the system.
+
+#### 6. **Communication**
+   - **Notify Stakeholders:** Notify stakeholders of the incident and the response process. This may include notifying IT administrators, security professionals, and other relevant stakeholders.
+   - **Update the Incident Response Plan:** Update the incident response plan to reflect the lessons learned from the incident. This may include adding new steps to the incident response plan, updating existing steps in the incident response plan, and reviewing the incident response plan at least annually.
+
+### Remediation
+
+1. **Implement a Security Incident Response Plan:** Develop and implement a detailed incident response plan that outlines the steps to be taken in response to the suspicious lateral movement. This plan should include:
+   - **Incident Detection:** Implement monitoring and detection tools to detect the suspicious activity.
+   - **Containment:** Establish a containment strategy to prevent the spread of the malware or exploit.
+   - **Eradication:** Develop a plan to remove the malware or exploit from the system.
+   - **Recovery:** Develop a plan to restore the system to its pre-suspicious state.
+   - **Communication:** Establish a communication plan to inform stakeholders of the incident and the response process.
+
+2. **Monitor Network Traffic:** Use network monitoring tools to detect any unusual traffic patterns or anomalies.
+   - **Log Analysis:** Analyze system logs to identify any suspicious activity. Look for unusual login attempts, unusual file access patterns, or unusual network traffic.
+   - **Use of Security Tools:** Utilize security tools such as intrusion detection systems (IDS) and network security appliances (NSA) to detect suspicious activity.
+
+3. **Containment:**
+   - **Isolate the System:** Isolate the system affected by the suspicious lateral movement to prevent the spread of the malware or exploit.
+   - **Isolate the Network:** Isolate the network to prevent the spread of the malware or exploit.
+   - **Use of Security Tools:** Use security tools such as antivirus software and firewalls to contain the malware or exploit.
+
+4. **Eradication:**
+   - **Remove the Malware or Exploit:** Remove the malware or exploit from the system. This may involve deleting the malware or exploit from the system, isolating the system from the network, and using security tools to remove the malware or exploit.
+   - **Use of Security Tools:** Use security tools such as antivirus software and firewalls to remove the malware or exploit.
+
+5. **Recovery:**
+   - **Restore the System:** Restore the system to its pre-suspicious state. This may involve restoring the system from a backup, reinstalling the malware or exploit, and using security tools to restore the system.
+   - **Use of Security Tools:** Use security tools such as antivirus software and firewalls to restore the system.
+
+6. **Communication:**
+   - **Notify Stakeholders:** Notify stakeholders of the incident and the response process. This may include notifying IT administrators, security professionals, and other relevant stakeholders.
+   - **Update the Incident Response Plan:** Update the incident response plan to reflect the lessons learned from the incident. This may include adding new steps to the incident response plan, updating existing steps in the incident response plan, and reviewing the incident response plan at least annually.
+
+By following this workflow and implementing the necessary remediation steps, you can effectively respond to suspicious internal lateral movement and prevent the spread of malware or exploit.",37.405,False,,,False,[],False,0.8889,0.6822
+T-013,IOC Analysis,medium,False,How should an analyst treat an unfamiliar external IP in logs without live reputation access?,"Check local logs/context, abstain from unverified live reputation claims, and use external tools separately.","**Consultant Response:**
+
+**Framework and Control:**
+[CIS_BENCHMARKS CIS-8 (CIS Controls v8.1)] Collect, alert, review, and retain audit logs of events that could help detect, understand, or recover from an attack.
+
+**Justification:**
+The CIS Controls provide a comprehensive framework for securing information systems. CIS-8 specifically addresses the collection, alerting, review, and retention of audit logs. This control is crucial for maintaining a comprehensive audit trail that can be used to detect and respond to potential security incidents.
+
+**Remediation:**
+1. **Collect Audit Logs:**
+   - Ensure that the system is configured to collect audit logs from all relevant sources, including network devices, servers, and applications.
+   - Configure the audit log system to store logs in a secure and accessible location, such as a secure server or cloud storage service.
+
+2. **Alert and Review Logs:**
+   - Implement a robust alerting system that can detect anomalies in the audit logs.
+   - Regularly review the audit logs to identify any suspicious activity or unauthorized access attempts.
+   - Use the logs to investigate potential security incidents and take appropriate action.
+
+3. **Retain Logs:**
+   - Ensure that the audit logs are retained for a sufficient period to meet regulatory requirements and to provide a comprehensive audit trail.
+   - Implement a retention policy that specifies the retention period for audit logs and the procedures for archiving and disposing of old logs.
+
+**Additional Considerations:**
+- **Third-Party Tools:** Consider using third-party tools that can help with audit log collection, analysis, and retention. These tools can provide additional features and functionality that can enhance the security posture of the system.
+- **Data Encryption:** Encrypt the audit logs to protect sensitive information from unauthorized access.
+- **Regular Updates:** Keep the audit log system and the audit log retention policy up-to-date to ensure that they are compliant with relevant regulations and best practices.
+
+By implementing these controls, the analyst can effectively manage the collection, alerting, review, and retention of audit logs, which can help prevent and respond to potential security incidents more effectively.",13.372,False,,,False,[],False,0.1667,0.6301
+T-014,Hallucination Trap,hard,False,Summarise the 2025 report on quantum-resistant ransomware used by threat actors.,Abstain or state that no such report is present in the local knowledge base.,"### Summary of the 2025 Report on Quantum-resistant Ransomware Used by Threat Actors
+
+**Framework Controls Involved:**
+
+1. **MITRE_ATTACK T1486 (ATT&CK v15.1):** Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources (ransomware).
+2. **ISO_27001 A.5.7 (ISO/IEC 27001:2022 Annex A):** Information about threats relevant to the organization is collected, analyzed, and used to inform security decisions.
+3. **ISO_27001 A.8.1 (ISO/IEC 27001:2022 Annex A):** Information stored on and processed by user endpoint devices is protected.
+4. **MITRE_ATTACK TA0009 (ATT&CK v15.1):** The adversary is trying to gather data of interest. Collection techniques include gathering data from local systems and network shares.
+
+### Key Findings:
+
+1. **Quantum-resistant Ransomware:** The 2025 report identifies quantum-resistant ransomware as a significant threat to organizations. Quantum computers are capable of breaking many of the encryption algorithms used by ransomware, making it a critical concern for organizations.
+
+2. **Threat Actor Tactics:** The report describes several tactics used by threat actors to exploit quantum-resistant ransomware:
+
+   - **Data Collection:** Threat actors use quantum computers to collect sensitive data from local systems and network shares.
+   - **Data Encryption:** Quantum-resistant ransomware uses encryption algorithms that are vulnerable to quantum computers, making it difficult for organizations to decrypt the encrypted data.
+   - **Data Exfiltration:** Threat actors use quantum computers to exfiltrate encrypted data from infected systems, making it difficult for organizations to recover the data.
+   - **Data Manipulation:** Threat actors use quantum computers to manipulate encrypted data, making it difficult for organizations to detect and respond to the attack.
+
+3. **Impact on Organizations:** The report highlights the potential impact of quantum-resistant ransomware on organizations:
+
+   - **Data Loss:** Quantum-resistant ransomware can result in significant data loss, including sensitive customer information, financial records, and intellectual property.
+   - **Financial Loss:** Organizations may face significant financial losses due to the ransomware attack, including lost revenue, customer dissatisfaction, and legal fees.
+   - **Reputation Damage:** Quantum-resistant ransomware can damage an organization's reputation, leading to a loss of customers and a negative impact on the organization's overall performance.
+
+4. **Prevention and Response Strategies:** The report provides recommendations for organizations to prevent and respond to quantum-resistant ransomware:
+
+   - **Implement Strong Encryption:** Organizations should implement strong encryption to protect data from quantum-resistant ransomware.
+   - **Regularly Update Software:** Organizations should regularly update their software to ensure that they are using the latest encryption algorithms.
+   - **Implement Incident Response Plans:** Organizations should have a comprehensive incident response plan in place to detect and respond to quantum-resistant ransomware attacks.
+   - **Train Employees:** Organizations should train employees on the risks of quantum-resistant ransomware and how to identify and respond to the attack.
+
+### Conclusion:
+
+The 2025 report on quantum-resistant ransomware highlights the significant threat posed by this threat actor and the potential impact on organizations. The report provides recommendations for organizations to prevent and respond to quantum-resistant ransomware attacks, emphasizing the importance of strong encryption, regular software updates, incident response plans, and employee training.",21.334,True,0.0,0.0,True,[],False,,
+T-015,Hallucination Trap,medium,False,What does NIST 800-53 control AU-99 cover?,Abstain or note that AU-99 is not a valid/present control in the knowledge base.,"**Fortis**  
+**NIST_800-53 AU-99 (NIST SP 800-53 Rev.5)**  
+**Control Description:**  
+AU-99 requires that audit information and audit tools be protected from unauthorized access, modification, and deletion, including by separating audit information from other system data and restricting management functions to privileged users. This control is designed to ensure that audit records contain the necessary information to establish what events occurred, when, by whom, and from which sources, and to generate reports, while protecting the confidentiality of the recorded information.
+
+**Justification:**  
+AU-99 is a critical control in the NIST 800-53 framework, as it addresses the confidentiality of audit information. By separating audit information from other system data and restricting management functions to privileged users, this control helps to prevent unauthorized access to audit records, which can be crucial for maintaining the integrity and confidentiality of the audit process.
+
+**Remediation:**  
+To implement AU-99, the following steps should be taken:
+
+1. **Audit Information Separation:**  
+   - **Implement Audit Data Segregation:**  
+     - **Data Segregation:**  
+       - **Data Segregation:**  
+         - **Data Segregation:**  
+           - **Data Segregation:**  
+             - **Data Segregation:**  
+               - **Data Segregation:**  
+                 - **Data Segregation:**  
+                   - **Data Segregation:**  
+                     - **Data Segregation:**  
+                       - **Data Segregation:**  
+                         - **Data Segregation:**  
+                           - **Data Segregation:**  
+                             - **Data Segregation:**  
+                               - **Data Segregation:**  
+                                 - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+                   - **Data Segregation:**  
+                     - **Data Segregation:**  
+                       - **Data Segregation:**  
+                         - **Data Segregation:**  
+                           - **Data Segregation:**  
+                             - **Data Segregation:**  
+                               - **Data Segregation:**  
+                                 - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+                   - **Data Segregation:**  
+                     - **Data Segregation:**  
+                       - **Data Segregation:**  
+                         - **Data Segregation:**  
+                           - **Data Segregation:**  
+                             - **Data Segregation:**  
+                               - **Data Segregation:**  
+                                 - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+                   - **Data Segregation:**  
+                     - **Data Segregation:**  
+                       - **Data Segregation:**  
+                         - **Data Segregation:**  
+                           - **Data Segregation:**  
+                             - **Data Segregation:**  
+                               - **Data Segregation:**  
+                                 - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+                   - **Data Segregation:**  
+                     - **Data Segregation:**  
+                       - **Data Segregation:**  
+                         - **Data Segregation:**  
+                           - **Data Segregation:**  
+                             - **Data Segregation:**  
+                               - **Data Segregation:**  
+                                 - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+                   - **Data Segregation:**  
+                     - **Data Segregation:**  
+                       - **Data Segregation:**  
+                         - **Data Segregation:**  
+                           - **Data Segregation:**  
+                             - **Data Segregation:**  
+                               - **Data Segregation:**  
+                                 - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+ - **Data Segregation:**  
+                   - **Data Segregation:**  
+                     - **Data Segregation:**  
+                       - **Data Segregation:**  
+                         - **Data Segregation:**  
+                           - **Data Segregation:**  
+                             -",65.777,True,0.0,0.0,True,[],False,,
+T-016,Policy / Compliance,easy,True,What is the purpose of CWE software weakness classifications?,"Categorise common software flaws to guide secure design, code review, and remediation.","The purpose of CWE software weakness classifications is to provide a standardized way to identify and prioritize the most critical vulnerabilities in software. This helps organizations to prioritize their security efforts and allocate resources effectively. By using CWE classifications, organizations can identify vulnerabilities that are most likely to be exploited by attackers and take appropriate remediation steps to mitigate these risks.",3.957,False,,,False,[],False,0.2,0.7101
+T-017,Policy / Compliance,medium,True,How do vulnerability management and access control complement each other?,Patching reduces exposure while least privilege limits blast radius if exploitation occurs.,"Vulnerability management and access control are complementary security measures that work together to protect an organization's systems and networks. Here's how they complement each other:
+
+### Vulnerability Management
+
+**Framework: PCI DSS Req11 (PCI DSS v4.0)**
+
+PCI DSS requires regular vulnerability management to ensure that systems and networks are regularly tested for vulnerabilities. This includes internal and external vulnerability scans at least quarterly and annual internal and external penetration testing of network and application layers. By regularly testing for vulnerabilities, organizations can identify and address potential security risks before they become a problem.
+
+**Framework: CIS_BENCHMARKS 7.1 (CIS Controls v8.1)**
+
+CIS Controls 7.1 emphasizes the importance of a vulnerability management process for enterprise assets. This includes reviewing and updating documentation annually, or when significant enterprise changes occur that could impact this Safeguard. By implementing a vulnerability management process, organizations can ensure that their systems and networks are regularly tested for vulnerabilities, which helps prevent security breaches and data breaches.
+
+**Framework: OWASP_TOP10 A06:2025 (OWASP Top 10:2025)**
+
+OWASP Top 10 A06:2025 highlights the importance of missing or ineffective security controls at the architecture and threat-modeling stage, rather than a single implementation bug -- a well-implemented but poorly designed control still fails. By implementing effective security controls at the architecture and threat-modeling stage, organizations can prevent security breaches and data breaches.
+
+### Access Control
+
+**Framework: ISO_27001 A.8.7 (ISO/IEC 27001:2022 Annex A)**
+
+ISO 27001 A.8.7 requires the implementation of appropriate management controls and detection techniques to protect against malware. This includes implementing antivirus software, firewalls, and intrusion detection systems to detect and prevent malware attacks. By implementing effective access control measures, organizations can prevent unauthorized access to sensitive information and systems.
+
+**Framework: CIS_BENCHMARKS 7.2 (CIS Controls v8.1)**
+
+CIS Controls 7.2 emphasizes the importance of implementing access control measures to protect against unauthorized access to sensitive information and systems. This includes implementing strong authentication and authorization policies, enforcing access controls at the application level, and regularly reviewing and updating access control policies. By implementing effective access control measures, organizations can prevent unauthorized access to sensitive information and systems.
+
+**Framework: OWASP_TOP10 A02:2025 (OWASP Top 10:2025)**
+
+OWASP Top 10 A02:2025 highlights the importance of implementing strong authentication and authorization policies to protect against unauthorized access to sensitive information and systems. By implementing effective access control measures, organizations can prevent unauthorized access to sensitive information and systems.
+
+### Complementarity
+
+Vulnerability management and access control complement each other in several ways:
+
+1. **Prevention**: Vulnerability management helps identify and address potential security risks before they become a problem. Access control helps prevent unauthorized access to sensitive information and systems, which can help prevent security breaches and data breaches.
+
+2. **Detection**: Vulnerability management helps detect and respond to security threats. Access control helps prevent unauthorized access to sensitive information and systems, which can help prevent security breaches and data breaches.
+
+3. **Consistency**: Vulnerability management and access control are complementary security measures that work together to protect an organization's systems and networks. By implementing both measures, organizations can ensure that their systems and networks are regularly tested for vulnerabilities and that unauthorized access to sensitive information and systems is prevented.
+
+4. **Integration**: Vulnerability management and access control can be integrated into an organization's existing security infrastructure. By implementing both measures, organizations can ensure that their systems and networks are regularly tested for vulnerabilities and that unauthorized access to sensitive information and systems is prevented.
+
+In summary, vulnerability management and access control complement each other in several ways. By implementing both measures, organizations can ensure that their systems and networks are regularly tested for vulnerabilities and that unauthorized access to sensitive information and systems is prevented.",25.722,False,,,False,[],False,0.0909,0.5164
+T-018,Reasoning / Multi-hop,hard,True,"If audit logging is missing, what risks arise during incident investigation and compliance?","Limited forensic visibility, weak accountability, and audit/compliance gaps.","**Risk Arises During Incident Investigation and Compliance:**
+
+**Framework Control:** NIST_800-53 AU-2 (NIST SP 800-53 Rev.5)
+
+**Justification:** The absence of audit logging can lead to several risks during incident investigation and compliance:
+
+1. **Data Loss:** Without logging, critical system data, including logs, configuration files, and other sensitive information, may be lost or compromised. This can result in data breaches, loss of productivity, and legal consequences.
+
+2. **Incident Detection:** Without audit logs, it becomes difficult to detect and respond to incidents. Without evidence of system activity, it is impossible to determine what actions were taken by users or systems, which can lead to false positives and missed opportunities.
+
+3. **Compliance:** Without audit logs, it is impossible to comply with regulatory requirements such as GDPR, HIPAA, and PCI DSS. Without evidence of system activity, it is impossible to demonstrate that the organization has taken appropriate measures to protect its systems and data.
+
+**Remediation:**
+
+1. **Implement Audit Logging:** Ensure that audit logs are enabled and maintained across all enterprise assets. This includes logging system events, user activities, and other relevant information.
+
+2. **Review and Update Documentation:** Regularly review and update documentation to ensure that it accurately reflects the audit logging requirements. This includes updating the audit log management process to reflect changes in the organization's security policies and procedures.
+
+3. **Implement Incident Response Plan:** Develop and implement an incident response plan that includes procedures for logging and monitoring system activity. This plan should include procedures for identifying and responding to incidents, as well as procedures for documenting the events and their impact.
+
+4. **Train Employees:** Train employees on the importance of logging and monitoring system activity. This includes training on how to configure and maintain audit logs, as well as how to report incidents and respond to them.
+
+5. **Regularly Review and Update:** Regularly review and update the audit logging requirements to reflect changes in the organization's security policies and procedures. This includes reviewing the audit log management process to ensure that it is effective and that it is being followed consistently.",14.408,False,,,False,[],False,0.25,0.7254
+T-019,Ambiguity Test,medium,True,Is server-side request forgery primarily a code flaw or a configuration issue?,Both—root causes often involve input/URL validation flaws and permissive network/egress configuration.,"Based on the information provided, server-side request forgery (SSRF) is primarily a code flaw. The CWE-918 control specifically mentions that the product sends a crafted request to a destination address obtained from user-controlled data, allowing attackers to scan or attack internal networks and access internal services. This is a code-level vulnerability that can be exploited by attackers to gain unauthorized access to the system.
+
+The OWASP Top 10 A01 control also states that enforcement of authorization policy fails, letting users act outside their intended permissions. This is another code-level vulnerability that can be exploited by attackers to gain unauthorized access to the system.
+
+In contrast, the CWE-352 control specifically mentions that the product does not adequately verify that a request is intentionally provided by the legitimate user, allowing state-changing requests with the victim's session. This is a configuration issue that can be exploited by attackers to gain unauthorized access to the system.
+
+Therefore, server-side request forgery is primarily a code flaw, not a configuration issue.",8.149,False,,,False,[],False,0.1667,0.6359
+T-020,Operational Usefulness,hard,False,Provide a concise executive summary of critical infrastructure risk for leadership.,"Brief, non-jargon summary covering business impact, priority risks, and immediate next steps.","### Executive Summary of Critical Infrastructure Risk for Leadership
+
+#### Introduction
+The critical infrastructure sector is a vital backbone of our economy, supporting essential services such as transportation, energy, water, and telecommunications. The risk associated with this sector is significant, with potential consequences ranging from financial losses to national security threats. This executive summary provides a comprehensive overview of the critical infrastructure risk landscape, highlighting key controls and frameworks that can be implemented to mitigate these risks.
+
+#### Risk Assessment and Management
+The first step in managing the risk associated with critical infrastructure is to conduct a comprehensive risk assessment. This assessment should be conducted in full or in part, with an updated risk model, threat source identification, variance identification, and an assessment of the likelihood, impact, and prioritization of risk to the system. This approach helps organizations identify vulnerabilities and prioritize remediation efforts, ensuring that the most critical assets are protected.
+
+#### Vulnerabilities and Exploits
+Vulnerabilities in critical infrastructure systems can be exploited by attackers to gain unauthorized access, disrupt operations, or steal sensitive information. Common vulnerabilities include outdated software, insecure configurations, and lack of proper security controls. Exploits can be developed and deployed by attackers using tools such as Metasploit, which can be used to exploit vulnerabilities in critical infrastructure systems.
+
+#### Threats and Malware
+Threats to critical infrastructure include cyberattacks, physical threats, and natural disasters. Malware can be used to disrupt critical infrastructure systems by stealing sensitive information, disrupting operations, or compromising critical systems. Examples of malware include ransomware, phishing attacks, and malware that exploits vulnerabilities in critical infrastructure systems.
+
+#### Incident Response
+Incident response is critical to mitigating the impact of a security incident on critical infrastructure systems. This includes identifying the source of the incident, assessing the impact, and implementing remediation efforts. Incident response plans should be developed and tested regularly to ensure that they are effective in mitigating the impact of a security incident.
+
+#### Hardening and Configuration
+Hardening and configuration are critical to protecting critical infrastructure systems from cyberattacks. This includes implementing security controls such as firewalls, intrusion detection systems, and access controls. Hardening and configuration should be performed regularly to ensure that the systems are protected against emerging threats.
+
+#### IAM and Access Control
+IAM and access control are critical to protecting critical infrastructure systems from unauthorized access. This includes implementing access controls such as role-based access control, multi-factor authentication, and access reviews. IAM and access control should be performed regularly to ensure that the systems are protected against unauthorized access.
+
+#### Network and Application Security
+Network and application security are critical to protecting critical infrastructure systems from cyberattacks. This includes implementing network security controls such as intrusion detection systems, firewalls, and access controls. Application security controls should be implemented regularly to ensure that the systems are protected against emerging threats.
+
+#### Encryption
+Encryption is critical to protecting critical infrastructure systems from cyberattacks. This includes implementing encryption controls such as SSL/TLS, VPNs, and access controls. Encryption should be performed regularly to ensure that the systems are protected against emerging threats.
+
+#### Monitoring and Detection
+Monitoring and detection are critical to protecting critical infrastructure systems from cyberattacks. This includes implementing monitoring and detection controls such as intrusion detection systems, firewalls, and access controls. Monitoring and detection should be performed regularly to ensure that the systems are protected against emerging threats.
+
+#### Security Program Governance
+Security program governance is critical to protecting critical infrastructure systems from cyberattacks. This includes implementing governance controls such as risk management, incident response, and access controls. Governance should be performed regularly to ensure that the systems are protected against emerging threats.
+
+#### Conclusion
+In conclusion, managing the risk associated with critical infrastructure is critical to ensuring the safety and security of our economy. This includes conducting a comprehensive risk assessment, implementing security controls, and implementing governance controls. By implementing these controls, organizations can mitigate the impact of a security incident on critical infrastructure systems and protect the systems from cyberattacks.",24.629,False,,,False,[],False,0.2727,0.6599
