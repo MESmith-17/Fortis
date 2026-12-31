@@ -14,7 +14,7 @@ BASE_URL = "http://127.0.0.1:8757"
 #Pretrained model for measuring semantic similarity
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 #Input and Output locations
-DATASET_PATH = "Evaluation/evaluation_dataset.json"
+DATASET_PATH = "Evaluation/CVE_dataset.json"
 RESULTS_DIR = "Evaluation/results"
 
 #Heuristic indicator of missing information
