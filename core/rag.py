@@ -65,7 +65,7 @@ def build_context_block(engagement_id: str, query: str) -> str:
             user_hits = rerank(query, user_hits, settings.top_k_user_doc)
             framework_hits = rerank(query, framework_hits, settings.top_k_framework)
         else:
-            user_hits[:settings.top_k_user_doc]
+            user_hits = user_hits[:settings.top_k_user_doc]
             framework_hits = framework_hits[:settings.top_k_framework]
 
     parts = []
