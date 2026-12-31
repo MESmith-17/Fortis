@@ -1,5 +1,6 @@
 import json
 import re
+import asyncio
 from urllib.parse import urlencode
 from urllib.request import urlopen
 from urllib.error import URLError
@@ -54,4 +55,18 @@ def lookup_cve(cve_id):
         return {"id": cve_id, "status": "found", "description": description, "source": f"https://nvd.nist.gov/vuln/detail/{cve_id}", "last_modified": cve.get("lastModified")}
 
     return {"id": cve_id, "status": "not_found"}
-    
+
+#Context builder
+async def build_cve_context(message):
+    cve_ids = extract_cve_ids(message)
+
+    if not cve_ids:
+        return ""
+
+    records = []
+
+    for cve_id in cve_ids[:3]:
+        record = await asyncio.to_thread(lookup_cve, cve_id)
+        records.append(record)
+
+    return("*** NVD Vulnerability Evidence ***\n" + json.dumps(records, indent=2))
