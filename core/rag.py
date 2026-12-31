@@ -60,8 +60,13 @@ def build_context_block(engagement_id: str, query: str) -> str:
         framework_hits = vectorstore.query_frameworks_hybrid(
             query, settings.top_k_framework, settings.rerank_candidate_multiplier
         )
-        user_hits = rerank(query, user_hits, settings.top_k_user_doc)
-        framework_hits = rerank(query, framework_hits, settings.top_k_framework)
+        #Fix standard & full RAG executing the same else block
+        if settings.rag_level == "full":
+            user_hits = rerank(query, user_hits, settings.top_k_user_doc)
+            framework_hits = rerank(query, framework_hits, settings.top_k_framework)
+        else:
+            user_hits[:settings.top_k_user_doc]
+            framework_hits = framework_hits[:settings.top_k_framework]
 
     parts = []
     if user_hits:
