@@ -264,9 +264,10 @@ def test_chat_endpoint_role_reaches_build_chat_messages(monkeypatch):
     
     original_build = chat_router.rag.build_chat_messages
     
-    def capture_build(engagement_id, message, history=None, role=None, retrieval_query=None):
+    def capture_build(engagement_id, message, history=None, role=None, retrieval_query=None, cve_context=""):
         captured_kwargs["role"] = role
-        return original_build(engagement_id, message, history, role=role)
+        captured_kwargs["cve_context"] = cve_context
+        return original_build(engagement_id, message, history, role=role, cve_context=cve_context)
     
     monkeypatch.setattr(chat_router.rag, "build_chat_messages", capture_build)
     
@@ -282,6 +283,7 @@ def test_chat_endpoint_role_reaches_build_chat_messages(monkeypatch):
         resp = client.post("/chat", json={"engagement_id": eng_id, "message": "hello", "role": "grc"})
         assert resp.status_code == 200
         assert captured_kwargs.get("role") == "grc"
+        assert captured_kwargs["cve_context"] == ""
 
 
 def test_chat_endpoint_unknown_role_coerced(monkeypatch):
@@ -293,9 +295,10 @@ def test_chat_endpoint_unknown_role_coerced(monkeypatch):
     
     original_build = chat_router.rag.build_chat_messages
     
-    def capture_build(engagement_id, message, history=None, role=None, retrieval_query=None):
+    def capture_build(engagement_id, message, history=None, role=None, retrieval_query=None, cve_context=""):
         captured_kwargs["role"] = role
-        return original_build(engagement_id, message, history, role=role)
+        captured_kwargs["cve_context"] = cve_context
+        return original_build(engagement_id, message, history, role=role, cve_context=cve_context)
     
     monkeypatch.setattr(chat_router.rag, "build_chat_messages", capture_build)
     
@@ -311,6 +314,7 @@ def test_chat_endpoint_unknown_role_coerced(monkeypatch):
         resp = client.post("/chat", json={"engagement_id": eng_id, "message": "hello", "role": "unknown_role"})
         assert resp.status_code == 200
         assert captured_kwargs.get("role") is None
+        assert captured_kwargs["cve_context"] == ""
 
 
 def test_chat_stream_endpoint_role_reaches_build_chat_messages(monkeypatch):
@@ -322,9 +326,10 @@ def test_chat_stream_endpoint_role_reaches_build_chat_messages(monkeypatch):
     
     original_build = chat_router.rag.build_chat_messages
     
-    def capture_build(engagement_id, message, history=None, role=None, retrieval_query=None):
+    def capture_build(engagement_id, message, history=None, role=None, retrieval_query=None, cve_context=""):
         captured_kwargs["role"] = role
-        return original_build(engagement_id, message, history, role=role)
+        captured_kwargs["cve_context"] = cve_context
+        return original_build(engagement_id, message, history, role=role, cve_context=cve_context)
     
     monkeypatch.setattr(chat_router.rag, "build_chat_messages", capture_build)
     
@@ -344,6 +349,7 @@ def test_chat_stream_endpoint_role_reaches_build_chat_messages(monkeypatch):
         resp = client.post("/chat/stream", json={"engagement_id": eng_id, "message": "hello", "role": "code"})
         assert resp.status_code == 200
         assert captured_kwargs.get("role") == "code"
+        assert captured_kwargs["cve_context"] == ""
 
 
 # ---- Orchestrator.chat_turn role passthrough tests --------------------------
