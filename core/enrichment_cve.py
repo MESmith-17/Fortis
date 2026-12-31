@@ -1,0 +1,57 @@
+import json
+import re
+from urllib.parse import urlencode
+from urllib.request import urlopen
+from urllib.error import URLError
+
+NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+
+#Recognise CVE identifiers
+CVE_pattern = re.compile(r"\bCVE-[0-9]{4}-[0-9]{4,}\b", re.IGNORECASE)
+
+#Extracts identifiers and removes duplicates
+def extract_cve_ids(text):
+    return list(dict.fromkeys(
+        match.upper()
+        for match in CVE_pattern.findall(text)
+    ))
+
+#Requests the NVD record
+def lookup_cve(cve_id):
+    cve_id = cve_id.upper()
+
+    if not CVE_pattern.fullmatch(cve_id):
+        return{"id": cve_id, "status": "invalid"}
+
+    url = NVD_API + "?" + urlencode({
+        "cveIds": cve_id
+    })
+
+    try:
+        with urlopen(url, timeout=10) as response:
+            data = json.load(response)
+
+    except (URLError, OSError, ValueError, TimeoutError):
+        return{"id": cve_id, "status": "unavailable"}
+
+    for item in data.get("vulnerabilities", []):
+        cve = item.get("cve", {})
+
+        if cve.get("id") != cve_id:
+            continue
+
+        if cve.get("vulnStatus") == "Rejected":
+            return {"id": cve_id, "status": "rejected"}
+
+        description = next((
+            d["value"]
+            for d in cve.get("descriptions", [])
+            if d.get("lang") == "en"
+        ),
+        None
+    )
+
+        return {"id": cve_id, "status": "found", "description": description, "source": f"https://nvd.nist.gov/vuln/detail/{cve_id}", "last_modified": cve.get("lastModified")}
+
+    return {"id": cve_id, "status": "not_found"}
+    
