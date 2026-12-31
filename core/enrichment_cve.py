@@ -17,6 +17,22 @@ def extract_cve_ids(text):
         for match in CVE_pattern.findall(text)
     ))
 
+#Identifying different CVSS assessment versions
+def extract_cvss(cve):
+    metrics = cve.get("metrics", {})
+    scores = []
+
+    for metric_type in ("cvssMetricV31", "cvssMetricV30", "cvssMetricV40"):
+        for entry in metrics.get(metric_type, []):
+            data = entry.get("cvssData", {})
+
+            if data.get("baseScore") is None:
+                continue
+
+            scores.append({"version": data.get("version"), "base_score": data.get("baseScore"), "severity": data.get("baseSeverity"), "vector": data.get("vectorString"), "source": entry.get("source"), "type": entry.get("type")})
+
+    return scores
+
 #Requests the NVD record
 def lookup_cve(cve_id):
     cve_id = cve_id.upper()
@@ -52,7 +68,7 @@ def lookup_cve(cve_id):
         None
     )
 
-        return {"id": cve_id, "status": "found", "description": description, "source": f"https://nvd.nist.gov/vuln/detail/{cve_id}", "last_modified": cve.get("lastModified")}
+        return {"id": cve_id, "status": "found", "description": description, "source": f"https://nvd.nist.gov/vuln/detail/{cve_id}", "last_modified": cve.get("lastModified"), "cvss": extract_cvss(cve)}
 
     return {"id": cve_id, "status": "not_found"}
 
