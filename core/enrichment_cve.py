@@ -1,11 +1,18 @@
 import json
 import re
 import asyncio
+import time
 from urllib.parse import urlencode
 from urllib.request import urlopen
 from urllib.error import URLError
+from threading import Lock
+from copy import deepcopy
 
 NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+CVE_CACHE = {}
+CACHE_TTL = 3600
+CACHE_MAX_SIZE = 256
+CACHE_LOCK = Lock()
 
 #Recognise CVE identifiers
 CVE_pattern = re.compile(r"\bCVE-[0-9]{4}-[0-9]{4,}\b", re.IGNORECASE)
@@ -40,7 +47,7 @@ def extract_cvss(cve):
     return scores
 
 #Requests the NVD record
-def lookup_cve(cve_id):
+def lookup_cve_nvd(cve_id):
     cve_id = cve_id.upper()
 
     if not CVE_pattern.fullmatch(cve_id):
@@ -49,7 +56,7 @@ def lookup_cve(cve_id):
     url = NVD_API + "?" + urlencode({
         "cveIds": cve_id
     })
-
+        
     try:
         with urlopen(url, timeout=10) as response:
             data = json.load(response)
@@ -77,6 +84,36 @@ def lookup_cve(cve_id):
         return {"id": cve_id, "status": "found", "description": description, "source": f"https://nvd.nist.gov/vuln/detail/{cve_id}", "last_modified": cve.get("lastModified"), "cvss": extract_cvss(cve)}
 
     return {"id": cve_id, "status": "not_found"}
+
+#Implement caching
+def lookup_cve(cve_id):
+    cve_id = cve_id.upper()
+
+    if not CVE_pattern.fullmatch(cve_id):
+        return {"id": cve_id, "status": "invalid"}
+
+    with CACHE_LOCK:
+        now = time.monotonic()
+        cached = CVE_CACHE.get(cve_id)
+
+        if cached:
+            timestamp, record = cached
+
+            if now - timestamp < CACHE_TTL:
+                return deepcopy(record)
+
+            CVE_CACHE.pop(cve_id)
+
+        record = lookup_cve_nvd(cve_id)
+
+        if record["status"] == "found":
+            if len(CVE_CACHE) >= CACHE_MAX_SIZE:
+                oldest = next(iter(CVE_CACHE))
+                CVE_CACHE.pop(oldest)
+
+            CVE_CACHE[cve_id] = (time.monotonic(), deepcopy(record))
+
+        return record
 
 #Collect records
 async def collect_cve_records(message):
