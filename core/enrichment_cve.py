@@ -9,6 +9,7 @@ NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 
 #Recognise CVE identifiers
 CVE_pattern = re.compile(r"\bCVE-[0-9]{4}-[0-9]{4,}\b", re.IGNORECASE)
+CVE_pattern_candidate = re.compile(r"\bCVE-[0-9]{4}-[A-Za-z0-9]+\b", re.IGNORECASE)
 
 #Extracts identifiers and removes duplicates
 def extract_cve_ids(text):
@@ -16,6 +17,11 @@ def extract_cve_ids(text):
         match.upper()
         for match in CVE_pattern.findall(text)
     ))
+
+def extract_cve_candidates(text):
+    return list(dict.fromkeys(
+        match.upper() 
+        for match in CVE_pattern_candidate.findall(text)))
 
 #Identifying different CVSS assessment versions
 def extract_cvss(cve):
@@ -74,7 +80,7 @@ def lookup_cve(cve_id):
 
 #Collect records
 async def collect_cve_records(message):
-    cve_ids = extract_cve_ids(message)
+    cve_ids = extract_cve_candidates(message)
     records = []
 
     for cve_id in cve_ids[:3]:
@@ -127,3 +133,34 @@ def format_cve_evidence(records):
                  "claim in the generated analysis")
 
     return "\n".join(lines)
+
+#Abstention response
+def format_abstention_reply(records):
+    if not records:
+        return ""
+
+    if any(record["status"] == "found" for record in records):
+        return ""
+
+    lines = []
+
+    for record in records:
+        cve_id = record["id"]
+        status = record["status"]
+
+        if status == "invalid":
+            lines.append(f"{cve_id} is not a valid CVE identifier.")
+
+        elif status == "not_found":
+            lines.append(f"{cve_id} could not be found in the NVD.")
+
+        elif status == "rejected":
+            lines.append(f"{cve_id} has been rejected.")
+
+        else:
+            lines.append( f"Verification of {cve_id} is unavailable.")
+
+    lines.append("No vulnerability details or severity can be "
+                 "confirmed from the available evidence.")
+
+    return "\n\n".join(lines)
