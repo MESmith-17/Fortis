@@ -3,7 +3,7 @@ from typing import List, Dict, Optional
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
-from ..enrichment_cve import build_cve_context
+from ..enrichment_cve import (collect_cve_records, format_cve_context, format_cve_evidence, format_abstention_reply)
 
 from .. import rag, store
 from .. import report_intent as ri
@@ -82,9 +82,18 @@ async def chat_endpoint(req: ChatRequest):
         reply = await run_structured_turn(req.engagement_id, req.message, req.history or [], intent, role)
         await _persist_turn(req.engagement_id, req.message, reply)
         return {"reply": reply}
-    cve_context = await build_cve_context(req.message)
+    cve_records = await collect_cve_records(req.message)
+    cve_context = format_cve_context(cve_records)
+    cve_evidence = format_cve_evidence(cve_records)
+    unverified_reply = format_abstention_reply(cve_records)
+    if unverified_reply:
+        reply = unverified_reply + cve_evidence
+        await _persist_turn(req.engagement_id, req.message, reply)
+        return {"reply": reply}
+    
     messages = rag.build_chat_messages(req.engagement_id, req.message, req.history, role=role, retrieval_query=retrieval_query, cve_context=cve_context)
     reply = await chat(messages)
+    reply += cve_evidence
     await _persist_turn(req.engagement_id, req.message, reply)
     return {"reply": reply}
 
@@ -121,7 +130,18 @@ async def chat_stream_endpoint(req: ChatRequest):
         async def generator():
             yield reply
         return StreamingResponse(generator(), media_type="text/plain")
-    cve_context = await build_cve_context(req.message)
+    cve_records = await collect_cve_records(req.message)
+    cve_context = format_cve_context(cve_records)
+    cve_evidence = format_cve_evidence(cve_records)
+    unverified_reply = format_abstention_reply(cve_records)
+    if unverified_reply:
+        reply = unverified_reply + cve_evidence
+
+        async def unverified_generator():
+            await _persist_turn(req.engagement_id, req.message, reply)
+            yield reply
+        return StreamingResponse(unverified_generator(), media_type="text/plain")
+    
     messages = rag.build_chat_messages(req.engagement_id, req.message, req.history, role=role, retrieval_query=retrieval_query, cve_context=cve_context)
 
     async def generator():
@@ -129,6 +149,11 @@ async def chat_stream_endpoint(req: ChatRequest):
         async for token in chat_stream(messages):
             acc.append(token)
             yield token
+
+        if cve_evidence:
+            acc.append(cve_evidence)
+            yield cve_evidence
+
         await _persist_turn(req.engagement_id, req.message, "".join(acc))
 
     return StreamingResponse(generator(), media_type="text/plain")
