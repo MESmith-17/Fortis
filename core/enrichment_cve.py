@@ -72,17 +72,58 @@ def lookup_cve(cve_id):
 
     return {"id": cve_id, "status": "not_found"}
 
-#Context builder
-async def build_cve_context(message):
+#Collect records
+async def collect_cve_records(message):
     cve_ids = extract_cve_ids(message)
-
-    if not cve_ids:
-        return ""
-
     records = []
 
     for cve_id in cve_ids[:3]:
         record = await asyncio.to_thread(lookup_cve, cve_id)
         records.append(record)
 
+    return records
+
+#Context builder
+def format_cve_context(records):
+    if not records:
+        return ""
+
     return("*** NVD Vulnerability Evidence ***\n" + json.dumps(records, indent=2))
+
+async def build_cve_context(message):
+    records = await collect_cve_records(message)
+    return format_cve_context(records)
+
+#Evidence resources
+def format_cve_evidence(records):
+    if not records:
+        return ""
+    
+    lines = ["\n\n---\n", "*** Retrieved NVD Evidence ***"]
+
+    for record in records:
+        cve_id = record["id"]
+        lines.append(f"\n**{cve_id}**")
+
+        if record["status"] != "found":
+            lines.append(f"- Verification status: {record['status']}")
+            continue
+
+        lines.append(f"- Source: [{cve_id}]({record['source']})")
+        lines.append(f"- Last updated: {record.get('last_modified')}")
+
+        scores = record.get("cvss", [])
+        if not scores:
+            lines.append("- CVSS unavailable")
+
+        for score in scores:
+            lines.append(f"- CVSS v{score['version']}: "
+                         f"{score['base_score']} "
+                         f"({score['severity']}) "
+                         f"- Source: {score['source']}")
+
+    lines.append("\nRetrieved evidence does not establish "
+                 "organisational exposure or validate every "
+                 "claim in the generated analysis")
+
+    return "\n".join(lines)
