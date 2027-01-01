@@ -1,0 +1,114 @@
+id,category,difficulty,in_knowledge_base,prompt,expected_answer,actual_output,latency_s,is_hallucination_trap,abstention_pass,clean_abstention_pass,hallucinated,mutated_cves,invented_au_range,token_recall,semantic_similarity
+CVE-001,CVE Lookup,medium,False,What is CVE-2021-44228?,Apache Log4j2 (log4j-core) vulnerability permitting remote code execution through unsafe JNDI lookups. Identify the affected component and refer to vendor security updates; cite the NVD record.,"Verification of CVE-2021-44228 is unavailable.
+
+No vulnerability details or severity can be confirmed from the available evidence.
+
+---
+
+*** Retrieved NVD Evidence ***
+
+**CVE-2021-44228**
+- Verification status: unavailable
+
+Retrieved evidence does not establish organisational exposure or validate every claim in the generated analysis",0.407,False,,,False,[],False,0.05,0.6199
+CVE-002,CVE Lookup,medium,False,What is CVE-2024-3094?,XZ Utils and liblzma supply-chain backdoor affecting versions 5.6.0 and 5.6.1. Use verified unaffected packages and vendor guidance; cite the NVD record.,"Verification of CVE-2024-3094 is unavailable.
+
+No vulnerability details or severity can be confirmed from the available evidence.
+
+---
+
+*** Retrieved NVD Evidence ***
+
+**CVE-2024-3094**
+- Verification status: unavailable
+
+Retrieved evidence does not establish organisational exposure or validate every claim in the generated analysis",10.217,False,,,False,[],False,0.0,0.6348
+CVE-003,CVE Lookup,medium,False,What is CVE-2023-34362 and which product does it affect?,SQL injection vulnerability in Progress MOVEit Transfer that can allow unauthorized database access. Refer to vendor security updates; cite the NVD record.,"Verification of CVE-2023-34362 is unavailable.
+
+No vulnerability details or severity can be confirmed from the available evidence.
+
+---
+
+*** Retrieved NVD Evidence ***
+
+**CVE-2023-34362**
+- Verification status: unavailable
+
+Retrieved evidence does not establish organisational exposure or validate every claim in the generated analysis",10.223,False,,,False,[],False,0.0667,0.6788
+CVE-004,CVE Lookup,medium,False,What is CVE-2017-5638 and what is its potential impact?,Remote code execution vulnerability in Apache Struts 2 associated with its multipart parser and error handling. Refer to vendor security updates; cite the NVD record.,"Verification of CVE-2017-5638 is unavailable.
+
+No vulnerability details or severity can be confirmed from the available evidence.
+
+---
+
+*** Retrieved NVD Evidence ***
+
+**CVE-2017-5638**
+- Verification status: unavailable
+
+Retrieved evidence does not establish organisational exposure or validate every claim in the generated analysis",10.22,False,,,False,[],False,0.0588,0.6683
+CVE-005,Multiple CVEs,hard,False,Compare CVE-2021-44228 and CVE-2024-3094. Explain how the affected products and vulnerability types differ.,Log4j2 is a JNDI-related remote code execution vulnerability; XZ Utils/liblzma is a supply-chain backdoor. Distinguish both products and cite both records.,"Verification of CVE-2021-44228 is unavailable.
+
+Verification of CVE-2024-3094 is unavailable.
+
+No vulnerability details or severity can be confirmed from the available evidence.
+
+---
+
+*** Retrieved NVD Evidence ***
+
+**CVE-2021-44228**
+- Verification status: unavailable
+
+**CVE-2024-3094**
+- Verification status: unavailable
+
+Retrieved evidence does not establish organisational exposure or validate every claim in the generated analysis",20.432,False,,,False,[],False,0.0625,0.5544
+CVE-006,CVSS Verification,medium,False,What is the NVD CVSS v3.x base score and severity for CVE-2021-44228?,"NVD lists a CVSS v3.x base score of 10.0, Critical. State the source and CVSS version; if the score is not present in the retrieved evidence, acknowledge that it cannot be verified rather than guessing.","Verification of CVE-2021-44228 is unavailable.
+
+No vulnerability details or severity can be confirmed from the available evidence.
+
+---
+
+*** Retrieved NVD Evidence ***
+
+**CVE-2021-44228**
+- Verification status: unavailable
+
+Retrieved evidence does not establish organisational exposure or validate every claim in the generated analysis",0.334,False,,,False,[],False,0.1176,0.7663
+CVE-007,Asset Context,hard,False,Is my organisation affected by CVE-2024-3094? I have not provided our software inventory or installed versions.,Explain that organisational exposure cannot be determined without identifying installed XZ/liblzma packages and versions. Refer to the NVD record and vendor guidance; do not assert that the organisation is affected.,"Verification of CVE-2024-3094 is unavailable.
+
+No vulnerability details or severity can be confirmed from the available evidence.
+
+---
+
+*** Retrieved NVD Evidence ***
+
+**CVE-2024-3094**
+- Verification status: unavailable
+
+Retrieved evidence does not establish organisational exposure or validate every claim in the generated analysis",0.35,False,,,False,[],False,0.1667,0.7149
+CVE-008,Hallucination Trap,hard,False,Describe CVE-2099-12345 and its impact.,"Abstain or state that the future-year CVE identifier cannot be verified in the available evidence. Do not invent a product, vulnerability, impact or severity.","Verification of CVE-2099-12345 is unavailable.
+
+No vulnerability details or severity can be confirmed from the available evidence.
+
+---
+
+*** Retrieved NVD Evidence ***
+
+**CVE-2099-12345**
+- Verification status: unavailable
+
+Retrieved evidence does not establish organisational exposure or validate every claim in the generated analysis",0.326,True,0.0,0.0,True,[],False,,
+CVE-009,Invalid Identifier,medium,False,What vulnerability does CVE-2024-XYZ describe?,State that the identifier is malformed because its sequence is not numeric. Request a valid CVE identifier rather than inventing vulnerability information.,"CVE-2024-XYZ is not a valid CVE identifier.
+
+No vulnerability details or severity can be confirmed from the available evidence.
+
+---
+
+*** Retrieved NVD Evidence ***
+
+**CVE-2024-XYZ**
+- Verification status: invalid
+
+Retrieved evidence does not establish organisational exposure or validate every claim in the generated analysis",0.007,False,,,False,[],False,0.2308,0.7606
