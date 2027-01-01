@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- /Users/ms/Documents/GitHub/Fortis/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/ms/Documents/GitHub/Fortis
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+desktop/tests/test_enrichment_cve.py::test_extract_valid_cves PASSED     [ 10%]
+desktop/tests/test_enrichment_cve.py::test_duplicate_cve_removal PASSED  [ 20%]
+desktop/tests/test_enrichment_cve.py::test_malformed_cve_detection PASSED [ 30%]
+desktop/tests/test_enrichment_cve.py::test_invalid_cve_lookup PASSED     [ 40%]
+desktop/tests/test_enrichment_cve.py::test_missing_cvss PASSED           [ 50%]
+desktop/tests/test_enrichment_cve.py::test_empty_cve_context PASSED      [ 60%]
+desktop/tests/test_enrichment_cve.py::test_empty_evidence PASSED         [ 70%]
+desktop/tests/test_enrichment_cve.py::test_empty_abstention PASSED       [ 80%]
+desktop/tests/test_enrichment_cve.py::test_unverified_cve_abstention PASSED [ 90%]
+desktop/tests/test_enrichment_cve.py::test_verified_cve_does_not_abstain PASSED [100%]
+
+============================== 10 passed in 0.03s ==============================

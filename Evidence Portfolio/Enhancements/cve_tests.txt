@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- /Users/ms/Documents/GitHub/Fortis/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/ms/Documents/GitHub/Fortis
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+desktop/tests/test_enrichment_cve.py::test_extract_valid_cves PASSED     [  6%]
+desktop/tests/test_enrichment_cve.py::test_duplicate_cve_removal PASSED  [ 13%]
+desktop/tests/test_enrichment_cve.py::test_malformed_cve_detection PASSED [ 20%]
+desktop/tests/test_enrichment_cve.py::test_invalid_cve_lookup PASSED     [ 26%]
+desktop/tests/test_enrichment_cve.py::test_missing_cvss PASSED           [ 33%]
+desktop/tests/test_enrichment_cve.py::test_empty_cve_context PASSED      [ 40%]
+desktop/tests/test_enrichment_cve.py::test_empty_evidence PASSED         [ 46%]
+desktop/tests/test_enrichment_cve.py::test_empty_abstention PASSED       [ 53%]
+desktop/tests/test_enrichment_cve.py::test_unverified_cve_abstention PASSED [ 60%]
+desktop/tests/test_enrichment_cve.py::test_verified_cve_does_not_abstain PASSED [ 66%]
+desktop/tests/test_enrichment_cve.py::test_cve_cache PASSED              [ 73%]
+desktop/tests/test_enrichment_cve.py::test_nvd_successful_response PASSED [ 80%]
+desktop/tests/test_enrichment_cve.py::test_nvd_connection_failure PASSED [ 86%]
+desktop/tests/test_enrichment_cve.py::test_abstention_bypasses_generation[/chat] PASSED [ 93%]
+desktop/tests/test_enrichment_cve.py::test_abstention_bypasses_generation[/chat/stream] PASSED [100%]
+
+============================== 15 passed in 0.63s ==============================
